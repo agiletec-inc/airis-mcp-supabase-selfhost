@@ -4,6 +4,7 @@
   "description": "AIRIS MCP server for self-hosted Supabase - PostgreSQL + PostgREST + RLS-aware tooling",
   "type": "module",
   "main": "dist/server.js",
+  "packageManager": "pnpm@10.21.0",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",

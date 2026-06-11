@@ -4,6 +4,7 @@
   "description": "AIRIS MCP server for self-hosted Supabase - PostgreSQL + PostgREST + RLS-aware tooling",
   "type": "module",
   "main": "dist/server.js",
+  "packageManager": "pnpm@10.21.0",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
@@ -20,9 +21,9 @@
   "author": "Kazuki",
   "license": "MIT",
   "dependencies": {
-    "@hono/node-server": "^1.8.0",
+    "@hono/node-server": "^1.19.14",
     "dotenv": "^17.2.3",
-    "hono": "^4.0.0",
+    "hono": "^4.12.25",
     "pg": "^8.11.3",
     "zod": "^3.22.4"
   },

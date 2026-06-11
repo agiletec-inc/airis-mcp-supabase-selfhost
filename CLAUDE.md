@@ -86,6 +86,7 @@ The entire MCP server is implemented in `src/server.ts` (~435 lines). This is in
    - `POSTGREST_JWT`: JWT token for PostgREST auth
    - `READ_ONLY`: Safety mode (default: true)
    - `FEATURES`: Feature flags (database, docs, postgrest, functions, storage)
+   - `PORT`: HTTP listen port (default: 3100)
 
 2. **PostgreSQL Pool** (lines 16-22): Connection pooling for direct DB access
 

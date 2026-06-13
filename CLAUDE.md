@@ -12,65 +12,35 @@ All tools use the `sbsh_` prefix to avoid collision with official Supabase MCP a
 
 ## Development Commands
 
-### Docker-First Development (Recommended)
+### Host-native (default)
 
-This project follows a Docker-First workflow. All build artifacts (node_modules, dist) should live in Docker volumes, NOT on the Mac host.
-
-```bash
-# Start workspace for development
-make up-workspace
-
-# Enter workspace shell
-make workspace
-
-# Inside workspace: install dependencies
-pnpm install
-
-# Inside workspace: run dev mode with auto-reload
-pnpm dev
-
-# Inside workspace: build TypeScript
-pnpm build
-
-# Start MCP server (production mode)
-make up
-
-# View logs
-make logs
-
-# Stop all services
-make down
-
-# Full restart
-make restart
-
-# Health check
-make health
-
-# List available MCP tools
-make list-tools
-```
-
-### Local Development (Without Docker)
+Per the org runtime rule (SSoT: `~/.claude/rules/runtime-workflow.md` — dev は deploy 先に一致させる、host-native 既定), this MCP server runs **host-native** on the Mac. Build/dev/test invoke the native Node toolchain (`pnpm`) directly — do not run the server itself inside Docker.
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Development mode (auto-reload)
+# Development mode (auto-reload via tsx watch)
 pnpm dev
 
-# Build TypeScript
+# Build TypeScript (tsc)
 pnpm build
 
-# Start server
+# Start server (node dist/server.js)
 pnpm start
 
-# Type checking
+# Type checking (tsc --noEmit)
 pnpm typecheck
 ```
 
 Server runs on port 3100 by default (configurable via PORT env var).
+
+### Docker — connected infra & parity only
+
+Docker is used in two narrow cases, never for running this server during normal dev:
+
+1. **Local stateful infra**: the self-hosted Supabase / PostgreSQL stack this server connects to (PostgREST + Postgres) runs in Docker.
+2. **Parity verification**: optionally run the server in a container to mirror deploy-target behavior before shipping. The `Makefile` / `compose.yaml` workspace targets (`make up-workspace`, `make up`, `make logs`, `make down`, `make health`, `make list-tools`) exist for this; they are not the default loop.
 
 ## Architecture & Code Structure
 
@@ -137,18 +107,18 @@ The server minimizes token usage through:
 3. Configure PostgREST endpoint and JWT
 4. Enable desired features via `FEATURES` flag
 
-### Docker vs Local Development
+### Connection target by runtime
 
-**Docker** (uses `host.docker.internal`):
-```env
-PG_DSN=postgres://mcp_ro:password@host.docker.internal:5432/postgres
-POSTGREST_URL=http://host.docker.internal:54321/rest/v1
-```
-
-**Local** (uses `127.0.0.1` or `localhost`):
+**Host-native (default)** (uses `127.0.0.1` or `localhost`):
 ```env
 PG_DSN=postgres://mcp_ro:password@127.0.0.1:5432/postgres
 POSTGREST_URL=http://127.0.0.1:54321/rest/v1
+```
+
+**Containerized parity run** (uses `host.docker.internal` to reach the host-bound Supabase/Postgres stack):
+```env
+PG_DSN=postgres://mcp_ro:password@host.docker.internal:5432/postgres
+POSTGREST_URL=http://host.docker.internal:54321/rest/v1
 ```
 
 ### Creating Read-Only PostgreSQL User
@@ -251,8 +221,7 @@ await gateway.unloadServer('airis-mcp-supabase-selfhost')
 
 ## Important Notes
 
-- All build artifacts should be in Docker volumes, not on Mac host (see Makefile's `clean` target)
-- Use `make workspace` to enter Docker shell for development commands
+- Default dev loop is host-native (`pnpm dev`/`build`/`start`/`typecheck`); `node_modules`/`dist` live on the Mac host. Reserve Docker for the connected Supabase/Postgres infra and optional parity runs (`make` targets)
 - The server uses Hono (lightweight web framework) instead of Express for better performance
 - PostgreSQL queries use parameterized queries to prevent SQL injection
 - Schema introspection queries target `information_schema` and `pg_catalog` system tables

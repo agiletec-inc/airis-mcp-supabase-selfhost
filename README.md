@@ -7,16 +7,7 @@ MCP (Model Context Protocol) server for self-hosted Supabase with RLS-aware Post
 ## 🌟 Part of the AIRIS Ecosystem
 
 This MCP server is designed to work with the **AIRIS Suite** - accessible via **airis-mcp-gateway** for token-efficient integration.
-
-### The AIRIS Suite
-
-| Component | Purpose | For Who |
-|-----------|---------|---------|
-| **[airis-agent](https://github.com/agiletec-inc/airis-agent)** | 🧠 Intelligence layer for all editors (confidence checks, deep research, self-review) | All developers using Claude Code, Cursor, Windsurf, Codex, Gemini CLI |
-| **[airis-mcp-gateway](https://github.com/agiletec-inc/airis-mcp-gateway)** | 🚪 Unified MCP proxy with 90% token reduction via lazy loading | Claude Code users who want faster startup |
-| **[mindbase](https://github.com/agiletec-inc/mindbase)** | 💾 Local cross-session memory with semantic search | Developers who want persistent conversation history |
-| **[airis-workspace](https://github.com/agiletec-inc/airis-workspace)** | 🏗️ Docker-first monorepo manager | Teams building monorepos |
-| **[airiscode](https://github.com/agiletec-inc/airiscode)** | 🖥️ Terminal-first autonomous coding agent | CLI-first developers |
+See the full [AIRIS Suite](https://github.com/agiletec-inc) on the org page.
 
 ### MCP Servers (Included via Gateway)
 

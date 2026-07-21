@@ -1,5 +1,10 @@
 # Supabase Self-hosted MCP Server
 
+> [!WARNING]
+> **Unmaintained / archived.** This repository is no longer developed or supported, and is
+> archived read-only. It is left published for reference only. Released under the MIT License,
+> so you are free to fork it, but expect no updates, issue responses, or security fixes.
+
 MCP (Model Context Protocol) server for self-hosted Supabase with RLS-aware PostgreSQL + PostgREST layers.
 
 ---

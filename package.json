@@ -11,6 +11,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit"
   },
+  "license": "MIT",
   "keywords": [
     "mcp",
     "supabase",
